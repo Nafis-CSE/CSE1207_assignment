@@ -135,6 +135,7 @@ Keep track of the maximum bounce count encountered.
 
 # Author
 
-Shahariyar Nafis
-KUET - CSE
-ID-2407005
+**Shahariyar Nafis**
+**Student ID:** 2407005
+**Department of Computer Science and Engineering (CSE)**
+**Khulna University of Engineering & Technology (KUET)**
