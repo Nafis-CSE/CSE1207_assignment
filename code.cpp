@@ -1,43 +1,46 @@
-// Problem: Visible Buildings from the Right
+// Problem Statement: Maximum Automatic Ball Bounce
 
-// A city street contains a sequence of buildings arranged from left to right.
+// A series of buildings is arranged in a straight line from left to right.
 // The height of each building is given in order.
 
-// A building is considered visible from the right side of the street if there is no taller building to
-// its right.
+// A ball is dropped on a building and moves only forward (to the next buildings).
+// The movement of the ball follows this rule:
 
-// The task is to remove all buildings that are blocked by a taller building
-// on their right and determine the buildings that remain visible when viewed from the right side.
-#include <iostream>
-#include <forward_list>
+// The ball can automatically move from the current building to the next building only if
+// the next building is shorter than or equal to the current building.
+
+// If the next building is taller, the ball cannot move further and
+// the process stops for that starting position.
+
+// Each successful move from one building to the next counts as a bounce.
+
+// You may start dropping the ball from any building.
+
+// The task is to determine the maximum number of automatic bounces the ball can make starting from any building.
+#include <bits/stdc++.h>
 using namespace std;
 int main()
 {
-    forward_list<int> fl = {1, 2, 4, 6, 3, 4, 2}; // 6,4,2
-
-    fl.reverse(); // 2,4,3,6,4,2,1
-    auto pre = fl.before_begin();
+    forward_list<int> fl = {10, 9, 8, 7};
+    int count = 0, maxCount = 0;
     auto curr = fl.begin();
-    auto aft = next(curr);
-    while (aft != fl.end())
+
+    auto nxt = next(curr);
+    while (nxt != fl.end())
     {
-        if (*curr >= *aft)
+        if (*curr >= *nxt)
         {
-            aft = next(aft);
-            fl.erase_after(curr);
+            count++;
         }
         else
         {
-            pre = next(pre);
-            curr = next(curr);
-            aft = next(aft);
+            maxCount = max(count, maxCount);
+            count = 0;
         }
+        curr = nxt;
+        nxt = next(curr);
     }
-    fl.reverse();
-    for (int val : fl)
-    {
-        cout << val << " ";
-    }
-    cout << endl;
+    maxCount = max(count, maxCount);
+    cout << maxCount << endl;
     return 0;
 }

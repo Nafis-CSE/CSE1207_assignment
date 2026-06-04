@@ -1,104 +1,68 @@
-# Visible Buildings from the Right
+# Maximum Automatic Ball Bounce
 
 ## Problem Overview
 
-A row of buildings is arranged from left to right, and the height of each building is given.
+A series of buildings is arranged in a straight line from left to right. A ball can be dropped on any building and moves only forward.
 
-A building is considered **visible from the right side** if there is no taller building to its right.
+The ball follows these rules:
 
-Any building that has a taller building somewhere on its right is blocked from the right-side view and is therefore not visible.
+* It can move from the current building to the next building only if the next building's height is less than or equal to the current building's height.
+* If the next building is taller, the ball stops.
+* Every successful move to the next building counts as one bounce.
 
-Your task is to determine all buildings that remain visible when viewed from the right side.
-
----
-
-## Formal Definition
-
-Given a sequence of building heights:
-
-```text
-h1, h2, h3, ..., hn
-```
-
-A building `hi` is visible if there does not exist a building `hj` such that:
-
-```text
-j > i and hj > hi
-```
-
-Print all visible buildings in their original left-to-right order.
+The goal is to determine the maximum number of automatic bounces possible starting from any building.
 
 ---
 
-## Example 1
+## Example
 
 ### Input
 
 ```text
-1 2 1 3 5
+10 8 6 7 5 4 9 3
 ```
 
 ### Explanation
 
-* Building 1 is blocked by 2, 3, and 5.
-* Building 2 is blocked by 3 and 5.
-* Building 1 is blocked by 3 and 5.
-* Building 3 is blocked by 5.
-* Building 5 has no taller building on its right.
+Possible bounce sequences:
+
+* 10 → 8 → 6  → 2 bounces
+* 8 → 6       → 1 bounce
+* 7 → 5 → 4   → 2 bounces
+* 9 → 3       → 1 bounce
+
+Maximum bounces = **2**
 
 ### Output
 
 ```text
-5
-```
-
----
-
-## Example 2
-
-### Input
-
-```text
-15 10 12 8 20 6
-```
-
-### Explanation
-
-* Buildings 15, 10, 12, and 8 are blocked by the building of height 20.
-* Building 20 is visible because no taller building exists to its right.
-* Building 6 is also visible because there are no buildings to its right.
-
-### Output
-
-```text
-20 6
+2
 ```
 
 ---
 
 ## Approach
 
-Since a building's visibility depends on the buildings to its right, we process the sequence from right to left.
+Traverse the sequence and count the length of every continuous non-increasing segment.
 
-A building is visible if its height is greater than or equal to every building encountered so far from the right side.
+Whenever a taller building appears, the current bounce streak ends and a new streak begins.
 
-For a `forward_list`, reverse the list first, keep track of the maximum height seen so far, remove buildings shorter than that maximum, and finally reverse the list again to restore the original order.
+Keep track of the maximum bounce count encountered during the traversal.
 
 ---
 
 ## Complexity Analysis
 
 * Time Complexity: **O(n)**
-* Space Complexity: **O(1)** (excluding output storage)
+* Space Complexity: **O(1)**
 
 ---
 
-## STL Concepts Used
+## Technologies Used
 
-* `forward_list`
-* `reverse()`
-* Iterators
-* Linked List Traversal
+* C++
+* STL `forward_list`
+* Iterators (`begin()`, `next()`)
 
 ---
 
